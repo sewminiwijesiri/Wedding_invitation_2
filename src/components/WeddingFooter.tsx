@@ -52,7 +52,7 @@ export function WeddingFooter() {
             <div className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-primary/70" />
           </motion.div>
           <p
-            className={`font-script text-gold-foil px-2 leading-tight ${
+            className={`font-script text-gold-foil px-3 py-1.5 leading-snug ${
               isSinhala ? "text-[1.85rem]" : "text-[2.6rem]"
             }`}
           >

@@ -174,7 +174,7 @@ export function RsvpSection() {
             <div className="w-12 h-12 mx-auto rounded-full bg-ivory-surface border border-gold-primary/50 flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6 text-gold-deep" />
             </div>
-            <h3 className="font-script text-4xl text-gold-foil px-2">
+            <h3 className="font-script text-4xl text-gold-foil px-3 py-1.5 leading-snug">
               {t.rsvp.thankYou(savedRsvp.fullName)}
             </h3>
             <p className="text-base text-ink-secondary leading-relaxed">

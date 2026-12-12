@@ -90,8 +90,10 @@ export function WeddingHero() {
                 : { opacity: 0, y: 16, scale: 0.96, filter: "blur(4px)" }
             }
             transition={{ duration: 1.05, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className={`mt-1.5 font-script text-gold-foil leading-[1.08] px-2 drop-shadow-[0_1px_10px_rgba(252,249,242,0.95)] ${
-              isSinhala ? "text-[2.35rem]" : "text-[3.25rem]"
+            className={`font-script text-gold-foil px-3 pt-3 pb-2 -mt-1 drop-shadow-[0_1px_10px_rgba(252,249,242,0.95)] ${
+              isSinhala
+                ? "text-[2.35rem] leading-[1.32]"
+                : "text-[3.25rem] leading-[1.18]"
             }`}
           >
             {t.hero.headline}
