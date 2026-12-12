@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --ivory-bg: #fcf9f2;
+  --ivory-surface: #f5efe1;
+  --ivory-card: #fffdf8;
+  --gold-primary: #b69b66;
+  --gold-deep: #8c6f3e;
+  --gold-light: #dec99c;
+  --gold-border: #e6dac0;
+  --ink-primary: #26221d;
+  --ink-secondary: #544c42;
+  --ink-muted: #84796a;
+}
+
+@theme inline {
+  --color-ivory-bg: var(--ivory-bg);
+  --color-ivory-surface: var(--ivory-surface);
+  --color-ivory-card: var(--ivory-card);
+  --color-gold-primary: var(--gold-primary);
+  --color-gold-deep: #8c6f3e;
+  --color-gold-light: var(--gold-light);
+  --color-gold-border: var(--gold-border);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --font-serif: var(--font-cormorant), var(--font-sinhala), Georgia, serif;
+  --font-display: var(--font-cinzel), var(--font-sinhala), Georgia, serif;
+  --font-script: var(--font-great-vibes), var(--font-sinhala), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory-bg);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--ivory-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-cormorant), Georgia, serif;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(212, 185, 130, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(182, 155, 102, 0.12) 0%, transparent 48%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(182, 155, 102, 0.015) 0px,
+      rgba(182, 155, 102, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+::selection {
+  background-color: rgba(182, 155, 102, 0.24);
+  color: #26221d;
+}
+
+@keyframes mandala-drift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mandala-gentle {
+  animation: mandala-drift 120s linear infinite;
+}
+
+.animate-mandala-gentle-reverse {
+  animation: mandala-drift 150s linear infinite reverse;
+}
+
+/* Keep Sinhala vowel ligatures intact by tightening wide Latin tracking */
+html[data-lang="si"] .font-display,
+html[data-lang="si"] .font-serif,
+html[data-lang="si"] .font-script {
+  letter-spacing: 0.01em !important;
+}
+
+/* Warm champagne gold-foil gradient text for luxury script titles */
+.text-gold-foil {
+  background: linear-gradient(
+    135deg,
+    #8c6f3e 0%,
+    #c6ac74 35%,
+    #b69b66 60%,
+    #dfc895 82%,
+    #927543 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ivory-paper-shadow {
+  box-shadow:
+    0 22px 54px -18px rgba(78, 63, 38, 0.12),
+    0 6px 20px -8px rgba(182, 155, 102, 0.16),
+    inset 0 0 0 1px rgba(182, 155, 102, 0.24);
+}
+
+/* Minimalist editorial stationery buttons */
+@layer components {
+  .btn-gold-stationery {
+    position: relative;
+    border-radius: 9999px;
+    background-color: rgba(140, 111, 62, 0.92);
+    border: 1px solid rgba(116, 88, 42, 0.85);
+    color: #fffdf8;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 20px -14px rgba(92, 70, 32, 0.45);
+    transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-gold-stationery:hover:not(:disabled) {
+    background-color: #7c6032;
+    box-shadow: 0 10px 22px -12px rgba(92, 70, 32, 0.55);
+  }
+
+  .btn-gold-stationery:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+
+  .btn-ivory-stationery {
+    position: relative;
+    border-radius: 9999px;
+    background-color: rgba(255, 253, 248, 0.62);
+    border: 1px solid rgba(38, 34, 29, 0.35);
+    color: var(--ink-primary);
+    backdrop-filter: blur(6px);
+    transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-ivory-stationery:hover:not(:disabled) {
+    background-color: rgba(255, 253, 248, 0.9);
+    border-color: rgba(140, 111, 62, 0.75);
+  }
+
+  .btn-ivory-stationery:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+}
