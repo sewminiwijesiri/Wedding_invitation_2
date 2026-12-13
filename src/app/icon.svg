@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8c6f3e" />
+      <stop offset="35%" stop-color="#c6ac74" />
+      <stop offset="55%" stop-color="#e8d5a6" />
+      <stop offset="80%" stop-color="#b69b66" />
+      <stop offset="100%" stop-color="#7c5f2f" />
+    </linearGradient>
+    <linearGradient id="goldInk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6f5428" />
+      <stop offset="50%" stop-color="#9e7f48" />
+      <stop offset="100%" stop-color="#5d451e" />
+    </linearGradient>
+    <radialGradient id="ivoryPaper" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#fffdf8" />
+      <stop offset="100%" stop-color="#f5efe1" />
+    </radialGradient>
+  </defs>
+
+  <circle cx="32" cy="32" r="30" fill="url(#ivoryPaper)" stroke="url(#goldFoil)" stroke-width="3.5" />
+  <circle cx="32" cy="32" r="24.5" fill="none" stroke="#b69b66" stroke-opacity="0.55" stroke-width="1" />
+
+  <polygon points="32,10.5 34.2,12.7 32,14.9 29.8,12.7" fill="#b69b66" />
+  <polygon points="32,49.1 34.2,51.3 32,53.5 29.8,51.3" fill="#b69b66" />
+
+  <text
+    x="18.8"
+    y="39.5"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="21"
+    font-weight="600"
+    fill="url(#goldInk)"
+  >A</text>
+  <text
+    x="31"
+    y="37"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="10.5"
+    font-style="italic"
+    fill="#b69b66"
+  >&amp;</text>
+  <text
+    x="44.8"
+    y="39.5"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="21"
+    font-weight="600"
+    fill="url(#goldInk)"
+  >M</text>
+</svg>
