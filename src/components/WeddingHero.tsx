@@ -197,10 +197,10 @@ export function WeddingHero() {
           {/* Tall Editorial Names Lockup with Flowing Script Ampersand */}
           <div className="my-5 flex flex-col items-center select-none">
             <motion.h2
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className={`font-serif font-normal tracking-[0.14em] text-ink-primary uppercase leading-none ${
                 isSinhala ? "text-[2.25rem]" : "text-[2.85rem]"
               }`}
@@ -208,10 +208,10 @@ export function WeddingHero() {
               {t.hero.brideName}
             </motion.h2>
             <motion.span
-              initial={{ opacity: 0, scale: 0.7 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, scale: 0.6, rotate: -8 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
               className={`font-script text-gold-deep z-10 ${
                 isSinhala ? "text-[1.45rem] my-1.5" : "text-[2.35rem] -my-2"
               }`}
@@ -219,10 +219,10 @@ export function WeddingHero() {
               {t.hero.ampersand}
             </motion.span>
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 16 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.75, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className={`font-serif font-normal tracking-[0.14em] text-ink-primary uppercase leading-none ${
                 isSinhala ? "text-[2.25rem]" : "text-[2.85rem]"
               }`}

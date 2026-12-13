@@ -6,6 +6,17 @@ import { useLanguage } from "./LanguageProvider";
 
 const REVEAL_THRESHOLD = 0.42;
 
+const REVEAL_SPARKLES = [
+  { x: -96, y: -32, size: 6, delay: 0 },
+  { x: -64, y: 36, size: 5, delay: 0.06 },
+  { x: -24, y: -44, size: 7, delay: 0.04 },
+  { x: 28, y: -42, size: 6, delay: 0.08 },
+  { x: 76, y: -28, size: 5, delay: 0.03 },
+  { x: 96, y: 24, size: 6, delay: 0.1 },
+  { x: 42, y: 40, size: 5, delay: 0.05 },
+  { x: -42, y: -14, size: 4, delay: 0.12 },
+];
+
 function drawFoilOverlay(
   canvas: HTMLCanvasElement,
   width: number,
@@ -68,15 +79,15 @@ function drawFoilOverlay(
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#533f1d";
   ctx.font = isSinhala
-    ? '600 10.5px "Noto Serif Sinhala", Georgia, serif'
-    : '600 9px "Cinzel", Georgia, serif';
-  ctx.fillText(foilTitle, cx, height / 2 - 6);
+    ? '600 11.5px "Noto Serif Sinhala", Georgia, serif'
+    : '600 10px "Cinzel", Georgia, serif';
+  ctx.fillText(foilTitle, cx, height / 2 - 8);
 
   ctx.fillStyle = "rgba(83, 63, 29, 0.78)";
   ctx.font = isSinhala
-    ? '11px "Noto Serif Sinhala", Georgia, serif'
-    : 'italic 11px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(foilSubtitle, cx, height / 2 + 9);
+    ? '12.5px "Noto Serif Sinhala", Georgia, serif'
+    : 'italic 12.5px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(foilSubtitle, cx, height / 2 + 10);
 }
 
 export function ScratchDateCard() {
@@ -222,7 +233,7 @@ export function ScratchDateCard() {
     ctx.fillStyle = "rgba(0,0,0,1)";
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.lineWidth = 34;
+    ctx.lineWidth = 38;
 
     const last = lastPointRef.current;
     if (last) {
@@ -233,7 +244,7 @@ export function ScratchDateCard() {
     }
 
     ctx.beginPath();
-    ctx.arc(x, y, 17, 0, Math.PI * 2);
+    ctx.arc(x, y, 19, 0, Math.PI * 2);
     ctx.fill();
 
     lastPointRef.current = { x, y };
@@ -274,7 +285,36 @@ export function ScratchDateCard() {
   }
 
   return (
-    <div className="w-full flex flex-col items-center">
+    <div className="relative w-full flex flex-col items-center">
+      {/* Celebratory champagne-gold sparkle burst when the wedding date is revealed */}
+      {revealed && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible z-20"
+        >
+          {REVEAL_SPARKLES.map((spark, i) => (
+            <motion.span
+              key={i}
+              initial={{ opacity: 0, x: 0, y: 0, scale: 0, rotate: 0 }}
+              animate={{
+                opacity: [0, 1, 0.85, 0],
+                x: spark.x,
+                y: spark.y,
+                scale: [0.4, 1.15, 0.3],
+                rotate: 90,
+              }}
+              transition={{
+                duration: 1.05,
+                delay: spark.delay,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{ width: spark.size, height: spark.size }}
+              className="absolute rotate-45 bg-gold-primary shadow-[0_0_8px_rgba(198,172,116,0.9)]"
+            />
+          ))}
+        </div>
+      )}
+
       <div
         ref={containerRef}
         tabIndex={revealed ? -1 : 0}
@@ -285,7 +325,7 @@ export function ScratchDateCard() {
             : t.scratchCard.ariaUnrevealed
         }
         onKeyDown={handleKeyboardReveal}
-        className={`relative w-full max-w-[232px] mx-auto rounded-xl overflow-hidden select-none transition-all duration-500 ${
+        className={`relative w-full max-w-[276px] mx-auto rounded-xl overflow-hidden select-none transition-all duration-500 ${
           revealed ? "bg-transparent" : "bg-ivory-bg/75"
         }`}
       >
@@ -293,22 +333,22 @@ export function ScratchDateCard() {
         <motion.div
           animate={{ scale: revealed ? [0.98, 1.02, 1] : 1 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 px-3 py-2.5 transition-opacity duration-200 ${
+          className={`grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-4 transition-opacity duration-200 ${
             canvasReady || revealed ? "opacity-100" : "opacity-0"
           }`}
         >
-          <span className="text-right font-display text-[10px] tracking-[0.22em] text-ink-secondary">
+          <span className="text-right font-display text-[11px] tracking-[0.22em] text-ink-secondary">
             {t.scratchCard.month}
           </span>
-          <div className="px-3 py-0.5 border-x border-gold-primary/45 text-center">
-            <div className="font-serif text-3xl font-medium text-ink-primary leading-none">
+          <div className="px-4 py-1 border-x border-gold-primary/45 text-center">
+            <div className="font-serif text-4xl font-medium text-ink-primary leading-none">
               {t.scratchCard.day}
             </div>
-            <div className="mt-0.5 font-display text-[7.5px] tracking-[0.22em] text-gold-deep uppercase">
+            <div className="mt-1 font-display text-[8.5px] tracking-[0.22em] text-gold-deep uppercase">
               {t.scratchCard.weekday}
             </div>
           </div>
-          <span className="text-left font-display text-[10px] tracking-[0.22em] text-ink-secondary">
+          <span className="text-left font-display text-[11px] tracking-[0.22em] text-ink-secondary">
             {t.scratchCard.year}
           </span>
         </motion.div>

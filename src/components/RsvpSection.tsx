@@ -6,6 +6,8 @@ import { CheckCircle2, Phone, Send, Wine } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
 interface RsvpSubmission {
+  id?: number;
+  updateToken?: string;
   fullName: string;
   attending: "yes" | "no";
   liquorCount: number;
@@ -51,6 +53,9 @@ export function RsvpSection() {
   const [liquorCount, setLiquorCount] = useState(0);
   const [message, setMessage] = useState("");
   const [editing, setEditing] = useState(false);
+  const [editingRecord, setEditingRecord] = useState<RsvpSubmission | null>(
+    null
+  );
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -91,10 +96,29 @@ export function RsvpSection() {
     };
 
     try {
+      const isUpdating = editingRecord !== null;
+      const requestBody = {
+        ...record,
+        ...(editingRecord?.id && editingRecord?.updateToken
+          ? {
+              id: editingRecord.id,
+              updateToken: editingRecord.updateToken,
+            }
+          : isUpdating
+            ? {
+                previousRecord: {
+                  fullName: editingRecord.fullName,
+                  attending: editingRecord.attending,
+                  message: editingRecord.message,
+                },
+              }
+            : {}),
+      };
+
       const response = await fetch("/api/rsvp", {
-        method: "POST",
+        method: isUpdating ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(record),
+        body: JSON.stringify(requestBody),
       });
 
       if (!response.ok) {
@@ -102,12 +126,25 @@ export function RsvpSection() {
         return;
       }
 
+      const payload = (await response.json().catch(() => null)) as {
+        data?: { id?: number; updateToken?: string };
+      } | null;
+
+      const storedRecord: RsvpSubmission = {
+        ...record,
+        ...(payload?.data?.id ? { id: payload.data.id } : {}),
+        ...(payload?.data?.updateToken
+          ? { updateToken: payload.data.updateToken }
+          : {}),
+      };
+
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(storedRecord));
         notifyRsvpStore();
       } catch {
         // Ignore storage write issues
       }
+      setEditingRecord(null);
       setEditing(false);
     } catch {
       setSubmitError(t.rsvp.errorNetwork);
@@ -118,6 +155,7 @@ export function RsvpSection() {
 
   function handleEdit() {
     if (savedRsvp) {
+      setEditingRecord(savedRsvp);
       setFullName(savedRsvp.fullName);
       setAttending(savedRsvp.attending);
       setLiquorCount(savedRsvp.liquorCount ?? 0);
@@ -171,9 +209,14 @@ export function RsvpSection() {
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 text-center py-6 space-y-4"
             >
-            <div className="w-12 h-12 mx-auto rounded-full bg-ivory-surface border border-gold-primary/50 flex items-center justify-center">
+            <motion.div
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.08 }}
+              className="w-12 h-12 mx-auto rounded-full bg-ivory-surface border border-gold-primary/50 flex items-center justify-center"
+            >
               <CheckCircle2 className="w-6 h-6 text-gold-deep" />
-            </div>
+            </motion.div>
             <h3 className="font-script text-4xl text-gold-foil px-3 py-1.5 leading-snug">
               {t.rsvp.thankYou(savedRsvp.fullName)}
             </h3>
@@ -313,14 +356,16 @@ export function RsvpSection() {
               </p>
             )}
 
-            <button
+            <motion.button
               type="submit"
               disabled={submitting}
+              whileHover={{ y: -1.5 }}
+              whileTap={{ scale: 0.985 }}
               className="btn-gold-stationery w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 font-display text-[11px] tracking-[0.22em] uppercase cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <Send className="w-3.5 h-3.5" />
               {submitting ? t.rsvp.sendingBtn : t.rsvp.sendBtn}
-            </button>
+            </motion.button>
           </motion.form>
         )}
         </AnimatePresence>

@@ -69,7 +69,13 @@ export function VenueSection() {
           />
         </motion.div>
 
-        <div className="mt-7 space-y-2 max-w-[300px]">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.65, delay: 0.12 }}
+          className="mt-7 space-y-2 max-w-[300px]"
+        >
           <h3 className="font-serif text-lg tracking-[0.14em] text-ink-primary uppercase">
             {t.venue.hotelName}
           </h3>
@@ -83,18 +89,20 @@ export function VenueSection() {
             <p>{t.venue.timing}</p>
             <p className="italic">{t.venue.seatingNote}</p>
           </div>
-        </div>
+        </motion.div>
 
         <div className="mt-6">
-          <a
+          <motion.a
             href={GOOGLE_MAPS_URL}
             target="_blank"
             rel="noopener noreferrer"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
             className="btn-ivory-stationery inline-flex items-center justify-center gap-2 px-7 py-2.5 font-display text-[10px] tracking-[0.22em] uppercase"
           >
             <Navigation className="w-3.5 h-3.5 text-gold-deep" />
             {t.venue.mapsButton}
-          </a>
+          </motion.a>
         </div>
       </motion.div>
     </section>

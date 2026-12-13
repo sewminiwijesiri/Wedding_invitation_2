@@ -96,9 +96,15 @@ export function CountdownSection() {
             {t.countdown.eyebrow}
           </p>
           <div className="mt-2 flex flex-col items-center">
-            <span className="font-script text-[2.25rem] text-gold-deep leading-none -mb-2 z-10">
+            <motion.span
+              initial={{ opacity: 0, scale: 0.88 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="font-script text-[2.25rem] text-gold-deep leading-none -mb-2 z-10"
+            >
               {t.countdown.scriptPrefix}
-            </span>
+            </motion.span>
             <h2 className="font-serif text-[2rem] tracking-[0.12em] text-ink-primary uppercase font-normal">
               {t.countdown.heading}
             </h2>
@@ -106,16 +112,20 @@ export function CountdownSection() {
         </motion.div>
 
         {/* Colon-separated editorial countdown (Screen 2 style) */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.65, delay: 0.1 }}
-          className="mt-8 mb-7 flex items-start justify-center gap-2 sm:gap-3"
-        >
+        <div className="mt-8 mb-7 flex items-start justify-center gap-2 sm:gap-3">
           {units.map((unit, index) => (
             <React.Fragment key={unit.label}>
-              <div className="flex flex-col items-center min-w-[54px]">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: 0.6,
+                  delay: 0.08 * index,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="flex flex-col items-center min-w-[54px]"
+              >
                 <div className="relative h-[2.45rem] flex items-center justify-center overflow-hidden">
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span
@@ -133,7 +143,7 @@ export function CountdownSection() {
                 <span className="mt-2 font-display text-[8px] tracking-[0.22em] text-ink-secondary uppercase">
                   {unit.label}
                 </span>
-              </div>
+              </motion.div>
               {index < units.length - 1 && (
                 <motion.span
                   aria-hidden="true"
@@ -146,11 +156,17 @@ export function CountdownSection() {
               )}
             </React.Fragment>
           ))}
-        </motion.div>
+        </div>
 
-        <p className="text-sm text-ink-secondary italic">
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.65, delay: 0.2 }}
+          className="text-sm text-ink-secondary italic"
+        >
           {t.countdown.subtitle}
-        </p>
+        </motion.p>
       </div>
     </section>
   );

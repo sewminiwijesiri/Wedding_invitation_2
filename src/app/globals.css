@@ -82,19 +82,39 @@ html[data-lang="si"] .font-script {
   letter-spacing: 0.01em !important;
 }
 
+@keyframes gold-foil-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 /* Warm champagne gold-foil gradient text for luxury script titles */
 .text-gold-foil {
   background: linear-gradient(
-    135deg,
+    120deg,
     #8c6f3e 0%,
-    #c6ac74 35%,
-    #b69b66 60%,
-    #dfc895 82%,
+    #c6ac74 28%,
+    #ead7a7 48%,
+    #b69b66 68%,
     #927543 100%
   );
+  background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gold-foil-shimmer 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mandala-gentle,
+  .animate-mandala-gentle-reverse,
+  .text-gold-foil {
+    animation: none;
+  }
 }
 
 .ivory-paper-shadow {

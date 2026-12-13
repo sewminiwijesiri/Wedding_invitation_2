@@ -166,24 +166,38 @@ export function CeremonySchedule() {
             );
 
             return (
-              <motion.div
+              <div
                 key={item.time}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.55,
-                  delay: idx * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
                 className="relative grid grid-cols-[1fr_28px_1fr] items-center"
               >
-                <div className="min-w-0">
+                <motion.div
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.6,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="min-w-0"
+                >
                   {isLeftText ? detailsBlock : iconBlock}
-                </div>
+                </motion.div>
 
                 {/* Center timeline node dot */}
-                <div className="flex items-center justify-center z-10">
+                <div className="relative flex items-center justify-center z-10">
+                  {item.highlight && (
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{ scale: [1, 1.8, 1], opacity: [0.55, 0, 0.55] }}
+                      transition={{
+                        duration: 2.6,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="absolute w-4 h-4 rounded-full bg-gold-primary/40"
+                    />
+                  )}
                   <motion.span
                     initial={{ scale: 0 }}
                     whileInView={{ scale: 1 }}
@@ -193,7 +207,7 @@ export function CeremonySchedule() {
                       delay: idx * 0.08 + 0.1,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className={`rounded-full ${
+                    className={`relative rounded-full ${
                       item.highlight
                         ? "w-4 h-4 bg-gold-deep ring-4 ring-gold-primary/25"
                         : "w-3.5 h-3.5 bg-ink-primary"
@@ -201,10 +215,20 @@ export function CeremonySchedule() {
                   />
                 </div>
 
-                <div className="min-w-0">
+                <motion.div
+                  initial={{ opacity: 0, x: 16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.6,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="min-w-0"
+                >
                   {isLeftText ? iconBlock : detailsBlock}
-                </div>
-              </motion.div>
+                </motion.div>
+              </div>
             );
           })}
         </div>
