@@ -54,18 +54,25 @@ export function VenueSection() {
         className="mt-7 flex flex-col items-center"
       >
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="w-64 h-64 rounded-[28px] overflow-hidden bg-ivory-surface border border-gold-border shadow-[0_16px_38px_-18px_rgba(78,63,38,0.22)]"
+          className="relative w-64 h-64 rounded-[28px] overflow-hidden isolate bg-ivory-surface border border-gold-border shadow-[0_16px_38px_-18px_rgba(78,63,38,0.22)]"
         >
           <iframe
             title="Hotel Suisse, Kandy Location Map"
             src="https://maps.google.com/maps?q=Hotel+Suisse+Kandy+Sri+Lanka&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            className="w-full h-full border-0 sepia-[0.22] contrast-[0.96]"
+            width="256"
+            height="256"
+            className="absolute inset-0 block w-full h-full border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[28px] bg-[#8c6f3e]/[0.06] mix-blend-multiply"
           />
         </motion.div>
 
